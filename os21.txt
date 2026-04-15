@@ -1,0 +1,74 @@
+#21
+Q.1
+
+ #include <stdio.h>
+#include <stdlib.h>
+void fcfs(int disk[], int n, int start) {
+int head_movements = 0;
+ printf("Order of service: ");
+ printf("%d ", start);
+ 
+for (int i = 0; i < n; i++) {
+printf("%d ", disk[i]);
+head_movements += abs(disk[i] -
+start);
+start = disk[i];
+ }
+ printf("\nTotal number of head movements: %d\n", head_movements); }
+int main() { 
+
+int disk[] = {55, 58, 39, 18, 90, 160, 150, 38, 184};
+int n = sizeof(disk) / sizeof(disk[0]);
+ int start_head_position = 50;
+ printf("Order of service: ");
+ fcfs(disk, n, start_head_position);
+ return 0;
+}
+
+
+Q.2
+
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <mpi.h>
+#define ARRAY_SIZE 1000
+int main(int argc, char *argv[]) {
+int rank, size;
+ int data[ARRAY_SIZE]; int
+local_sum = 0, global_sum = 0;
+ MPI_Init(&argc, &argv);
+ MPI_Comm_rank(MPI_COMM_WORLD, &rank);
+ MPI_Comm_size(MPI_COMM_WORLD, &size);
+ srand(rank);
+ (int i = 0; i < ARRAY_SIZE; i++) {
+ data[i] = rand();
+ }
+
+for (int i = 0; i < ARRAY_SIZE; i++) {
+ if (data[i] % 2 == 0) {
+ local_sum += data[i];
+ }
+ }
+ // Calculate global sum of even numbers using MPI_Reduce
+ MPI_Reduce(&local_sum, &global_sum, 1, MPI_INT, MPI_SUM, 0,
+MPI_COMM_WORLD);
+ if (rank == 0) {
+ printf("Global sum of even numbers: %d\n", global_sum);
+ }
+ MPI_Finalize();
+ return 0;
+} 
+
+
+
+
+
+
+
+
+
+
+
+
+ 
